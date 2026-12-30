@@ -1,179 +1,236 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { RotateCcw } from "lucide-react";
 
-const cardSets = [
+const cards = [
+  {
+    id: 0,
+    src: "/images/homepage/skills_6.png",
+    alt: "Professional evaluating technical workflows on digital screens",
+    caption: "Structured Benchmarking",
+    borderActive: "border-[#2a8bea]",
+    highlightSet: 0,
+    // Starts stacked near center, splashes outward to far-left
+    collapsedDesktop: { x: "265%", y: "-8%", rotate: -10, scale: 0.72 },
+    collapsedMobile: { x: "55%", y: "65%", rotate: -8, scale: 0.78 },
+    expanded: (active: number) => ({
+      x: "0%",
+      y: active === 0 ? -10 : 8,
+      rotate: active === 0 ? -5 : -7,
+      scale: active === 0 ? 1.04 : 0.96,
+    }),
+    imgClass: "object-cover",
+    zCollapsed: 10,
+  },
+  {
+    id: 1,
+    src: "/images/homepage/skills_5.png",
+    alt: "Professional completing a digital tablet skill assessment",
+    caption: "Practical Evaluations",
+    borderActive: "border-[#f73c5c]",
+    highlightSet: 1,
+    // Starts stacked near center, splashes outward to inner-left
+    collapsedDesktop: { x: "160%", y: "8%", rotate: 7, scale: 0.76 },
+    collapsedMobile: { x: "-55%", y: "65%", rotate: 8, scale: 0.78 },
+    expanded: (active: number) => ({
+      x: "0%",
+      y: active === 1 ? -10 : 12,
+      rotate: active === 1 ? 3 : 5,
+      scale: active === 1 ? 1.04 : 0.96,
+    }),
+    imgClass: "object-cover",
+    zCollapsed: 20,
+  },
+  {
+    id: 2,
+    src: "/images/homepage/futurism-perspective-digital-nomads-lifestyle 1.png",
+    alt: "Software engineer focused on a coding assessment at a laptop",
+    caption: "Real-World Scenarios",
+    borderActive: "border-[#ff9d00]",
+    highlightSet: 0,
+    // Starts stacked near center, splashes outward to inner-right
+    collapsedDesktop: { x: "-160%", y: "-8%", rotate: -7, scale: 0.76 },
+    collapsedMobile: { x: "55%", y: "-65%", rotate: -8, scale: 0.78 },
+    expanded: (active: number) => ({
+      x: "0%",
+      y: active === 0 ? -10 : 12,
+      rotate: active === 0 ? -3 : -5,
+      scale: active === 0 ? 1.04 : 0.96,
+    }),
+    imgClass: "object-cover",
+    zCollapsed: 20,
+  },
+  {
+    id: 3,
+    src: "/images/homepage/skills_4.png",
+    alt: "Business professional reviewing analytics at a workstation",
+    caption: "Verified Reports",
+    borderActive: "border-[#48caed]",
+    highlightSet: 1,
+    // Starts stacked near center, splashes outward to far-right
+    collapsedDesktop: { x: "-265%", y: "8%", rotate: 10, scale: 0.72 },
+    collapsedMobile: { x: "-55%", y: "-65%", rotate: 8, scale: 0.78 },
+    expanded: (active: number) => ({
+      x: "0%",
+      y: active === 1 ? -10 : 8,
+      rotate: active === 1 ? 5 : 7,
+      scale: active === 1 ? 1.04 : 0.96,
+    }),
+    imgClass: "object-cover scale-[1.18]",
+    zCollapsed: 10,
+  },
+];
+
+const copySets = [
   {
     id: 0,
     label: "Technical Assessment",
-    leftPrimary: {
-      src: "/images/homepage/skills_6.png",
-      alt: "Professional evaluating technical workflows on digital screens",
-      caption: "Structured Benchmarking",
-    },
-    leftSecondary: {
-      src: "/images/homepage/skills_5.png",
-      alt: "Professional completing a digital tablet skill assessment",
-      caption: "Practical Evaluations",
-    },
-    rightPrimary: {
-      src: "/images/homepage/futurism-perspective-digital-nomads-lifestyle 1.png",
-      alt: "Software engineer focused on a coding assessment at a laptop",
-      caption: "Real-World Scenarios",
-    },
-    rightSecondary: {
-      src: "/images/homepage/skills_4.png",
-      alt: "Business professional reviewing analytics at a workstation",
-      caption: "Verified Reports",
-    },
     description:
       "SkillKwiz benchmarks professionals accurately in their chosen fields. Our secure testing centers deliver authenticated assessments, giving you instant access to verified reports—eliminating lengthy preliminary technical interviews.",
   },
   {
     id: 1,
     label: "Verified Skills",
-    leftPrimary: {
-      src: "/images/homepage/skills_5.png",
-      alt: "Professional completing a digital tablet skill assessment",
-      caption: "Practical Evaluations",
-    },
-    leftSecondary: {
-      src: "/images/homepage/skills_6.png",
-      alt: "Professional evaluating technical workflows on digital screens",
-      caption: "Structured Benchmarking",
-    },
-    rightPrimary: {
-      src: "/images/homepage/skills_4.png",
-      alt: "Business professional reviewing analytics at a workstation",
-      caption: "Verified Reports",
-    },
-    rightSecondary: {
-      src: "/images/homepage/futurism-perspective-digital-nomads-lifestyle 1.png",
-      alt: "Software engineer focused on a coding assessment at a laptop",
-      caption: "Real-World Scenarios",
-    },
     description:
       "Every candidate is verified through multi-layered identity checks and evaluated across role-specific skills so hiring teams can shortlist top talent based on objective proof rather than guesswork.",
   },
 ];
 
 export default function AuthenticateSkillsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { amount: 0.25, once: false });
+
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
+  const [splashed, setSplashed] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(true);
+  const replayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (isHovered) return;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev === 0 ? 1 : 0));
-    }, 4000);
-    return () => clearInterval(timer);
-  }, [isHovered]);
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
-  const active = cardSets[activeIndex];
+  // Trigger dramatic center -> 4-parts splash whenever scrolled into view
+  useEffect(() => {
+    if (isInView) {
+      const t = setTimeout(() => setSplashed(true), 180);
+      return () => clearTimeout(t);
+    }
+    setSplashed(false);
+  }, [isInView]);
+
+  useEffect(() => {
+    return () => {
+      if (replayTimerRef.current) clearTimeout(replayTimerRef.current);
+    };
+  }, []);
+
+  const triggerReplay = (nextIndex?: number) => {
+    if (replayTimerRef.current) clearTimeout(replayTimerRef.current);
+    setSplashed(false);
+    replayTimerRef.current = setTimeout(() => {
+      if (typeof nextIndex === "number") setActiveIndex(nextIndex);
+      setSplashed(true);
+    }, 480);
+  };
+
+  const renderCard = (card: (typeof cards)[number]) => {
+    const isHighlighted = activeIndex === card.highlightSet;
+    const collapsedState = isDesktop
+      ? card.collapsedDesktop
+      : card.collapsedMobile;
+    const target = splashed ? card.expanded(activeIndex) : collapsedState;
+
+    return (
+      <motion.button
+        key={card.id}
+        type="button"
+        onClick={() => triggerReplay(card.highlightSet)}
+        initial={collapsedState}
+        animate={target}
+        whileHover={
+          splashed
+            ? { scale: 1.08, rotate: 0, y: -14, zIndex: 30 }
+            : undefined
+        }
+        transition={{
+          type: "spring",
+          stiffness: splashed ? 120 : 180,
+          damping: splashed ? 15 : 22,
+          mass: 0.85,
+          delay: splashed ? Math.abs(card.id - 1.5) * 0.06 : 0,
+        }}
+        style={{
+          zIndex: splashed ? (isHighlighted ? 22 : 15) : card.zCollapsed,
+        }}
+        className={`relative aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 bg-slate-900 focus:outline-none transform-gpu ${
+          isHighlighted && splashed ? card.borderActive : "border-white"
+        }`}
+      >
+        <Image
+          src={card.src}
+          alt={card.alt}
+          fill
+          sizes="(max-width: 1024px) 44vw, 18vw"
+          className={card.imgClass}
+        />
+        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-3 text-left text-xs font-medium text-white">
+          {card.caption}
+        </span>
+      </motion.button>
+    );
+  };
 
   return (
     <section
-      className="py-16 md:py-20 bg-gradient-to-b from-white via-[#f7faff] to-white overflow-hidden"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      ref={sectionRef}
+      className="py-16 md:py-24 bg-gradient-to-b from-white via-[#f7faff] to-white overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          {/* Left Pair - Both images side-by-side offset so BOTH are clearly visible */}
-          <motion.div
-            initial={{ x: -16 }}
-            whileInView={{ x: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-4 grid grid-cols-2 gap-4 items-center"
-          >
-            <motion.button
-              type="button"
-              onClick={() => setActiveIndex(0)}
-              animate={{
-                y: activeIndex === 0 ? -8 : 8,
-                scale: activeIndex === 0 ? 1.04 : 0.96,
-                rotate: activeIndex === 0 ? -3 : -6,
-              }}
-              whileHover={{ scale: 1.06, rotate: 0, y: -12 }}
-              transition={{ type: "spring", stiffness: 220, damping: 20 }}
-              className={`relative aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 bg-slate-900 focus:outline-none ${
-                activeIndex === 0 ? "border-[#2a8bea]" : "border-white"
-              }`}
-            >
-              <Image
-                src={cardSets[0].leftPrimary.src}
-                alt={cardSets[0].leftPrimary.alt}
-                fill
-                sizes="(max-width: 1024px) 45vw, 18vw"
-                className="object-cover"
-              />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-3 text-left text-xs font-medium text-white">
-                {cardSets[0].leftPrimary.caption}
-              </span>
-            </motion.button>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          {/* Left 2 Cards (splash outward from center to far-left & inner-left) */}
+          <div className="lg:col-span-4 grid grid-cols-2 gap-4 items-center">
+            {renderCard(cards[0])}
+            {renderCard(cards[1])}
+          </div>
 
-            <motion.button
-              type="button"
-              onClick={() => setActiveIndex(1)}
-              animate={{
-                y: activeIndex === 1 ? -8 : 10,
-                scale: activeIndex === 1 ? 1.04 : 0.96,
-                rotate: activeIndex === 1 ? 3 : 6,
-              }}
-              whileHover={{ scale: 1.06, rotate: 0, y: -12 }}
-              transition={{ type: "spring", stiffness: 220, damping: 20 }}
-              className={`relative aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 bg-slate-900 focus:outline-none ${
-                activeIndex === 1 ? "border-[#f73c5c]" : "border-white"
-              }`}
-            >
-              <Image
-                src={cardSets[0].leftSecondary.src}
-                alt={cardSets[0].leftSecondary.alt}
-                fill
-                sizes="(max-width: 1024px) 45vw, 18vw"
-                className="object-cover"
-              />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-3 text-left text-xs font-medium text-white">
-                {cardSets[0].leftSecondary.caption}
-              </span>
-            </motion.button>
-          </motion.div>
-
-          {/* Center Content */}
+          {/* Center Copy (emerges right as the 4 cards burst outward) */}
           <motion.div
-            initial={{ y: 12 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-4 text-center px-2"
+            animate={{
+              scale: splashed ? 1 : 0.86,
+              opacity: splashed ? 1 : 0.25,
+            }}
+            transition={{
+              duration: 0.45,
+              delay: splashed ? 0.12 : 0,
+              ease: "easeOut",
+            }}
+            className="lg:col-span-4 text-center px-2 relative z-10"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-[#00418d] leading-tight mb-4">
               Authenticate Skills,
               <br />
               Simplify Hiring
             </h2>
-            <motion.p
-              key={activeIndex}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="text-slate-600 text-sm sm:text-base leading-relaxed min-h-[112px]"
-            >
-              {active.description}
-            </motion.p>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed min-h-[112px]">
+              {copySets[activeIndex].description}
+            </p>
 
-            {/* Interactive Controls */}
-            <div className="mt-5 flex items-center justify-center gap-2">
-              {cardSets.map((set, idx) => (
+            {/* Interactive Controls + Replay Splash */}
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              {copySets.map((set, idx) => (
                 <button
                   key={set.id}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => triggerReplay(idx)}
                   aria-label={`Highlight ${set.label}`}
-                  className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                     activeIndex === idx
                       ? "bg-[#00418d] text-white shadow-sm"
                       : "bg-blue-50 text-[#00418d] hover:bg-blue-100"
@@ -182,69 +239,24 @@ export default function AuthenticateSkillsSection() {
                   {set.label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => triggerReplay()}
+                aria-label="Replay splash animation"
+                title="Replay splash animation"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-[#00418d] transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                Replay
+              </button>
             </div>
           </motion.div>
 
-          {/* Right Pair - Both images side-by-side offset so BOTH are clearly visible */}
-          <motion.div
-            initial={{ x: 16 }}
-            whileInView={{ x: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-4 grid grid-cols-2 gap-4 items-center"
-          >
-            <motion.button
-              type="button"
-              onClick={() => setActiveIndex(0)}
-              animate={{
-                y: activeIndex === 0 ? -8 : 10,
-                scale: activeIndex === 0 ? 1.04 : 0.96,
-                rotate: activeIndex === 0 ? -2 : -5,
-              }}
-              whileHover={{ scale: 1.06, rotate: 0, y: -12 }}
-              transition={{ type: "spring", stiffness: 220, damping: 20 }}
-              className={`relative aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 bg-slate-900 focus:outline-none ${
-                activeIndex === 0 ? "border-[#ff9d00]" : "border-white"
-              }`}
-            >
-              <Image
-                src={cardSets[0].rightPrimary.src}
-                alt={cardSets[0].rightPrimary.alt}
-                fill
-                sizes="(max-width: 1024px) 45vw, 18vw"
-                className="object-cover"
-              />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-3 text-left text-xs font-medium text-white">
-                {cardSets[0].rightPrimary.caption}
-              </span>
-            </motion.button>
-
-            <motion.button
-              type="button"
-              onClick={() => setActiveIndex(1)}
-              animate={{
-                y: activeIndex === 1 ? -8 : 8,
-                scale: activeIndex === 1 ? 1.04 : 0.96,
-                rotate: activeIndex === 1 ? 3 : 6,
-              }}
-              whileHover={{ scale: 1.06, rotate: 0, y: -12 }}
-              transition={{ type: "spring", stiffness: 220, damping: 20 }}
-              className={`relative aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 bg-slate-900 focus:outline-none ${
-                activeIndex === 1 ? "border-[#48caed]" : "border-white"
-              }`}
-            >
-              <Image
-                src={cardSets[0].rightSecondary.src}
-                alt={cardSets[0].rightSecondary.alt}
-                fill
-                sizes="(max-width: 1024px) 45vw, 18vw"
-                className="object-cover scale-[1.18]"
-              />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-3 text-left text-xs font-medium text-white">
-                {cardSets[0].rightSecondary.caption}
-              </span>
-            </motion.button>
-          </motion.div>
+          {/* Right 2 Cards (splash outward from center to inner-right & far-right) */}
+          <div className="lg:col-span-4 grid grid-cols-2 gap-4 items-center">
+            {renderCard(cards[2])}
+            {renderCard(cards[3])}
+          </div>
         </div>
       </div>
     </section>
