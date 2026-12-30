@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, Layers, FileCheck2, ArrowRight } from "lucide-react";
+import AnimatedNetworkBg from "@/components/animated-network-bg";
+import RotatingGlobe from "@/components/rotating-globe";
 import AuthenticateSkillsSection from "@/components/authenticate-skills-section";
 import WhyChooseSection from "@/components/why-choose-section";
 import LoginSection from "@/components/login-section";
@@ -16,20 +17,9 @@ const heroHighlights = [
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
-      {/* Hero Section - Instant dark navy fallback + tiny 38KB poster, zero backdrop-blur over live video */}
+      {/* Hero Section - 0KB instant-start animated plexus canvas + rotating 3D globe */}
       <section className="relative w-full bg-[#001a4d] text-white overflow-hidden">
-        <video
-          className="absolute inset-0 w-full h-full object-cover transform-gpu"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/images/homepage/why_choose_banner_2.jpg"
-        >
-          <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+        <AnimatedNetworkBg density={54} />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-32 lg:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -84,17 +74,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Visual Column - Real rotating animated globe */}
+            {/* Right Visual Column - 0KB continuously rotating 3D globe */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <Image
-                src="/images/homepage/home_globe.gif"
-                alt="SkillKwiz global assessment network"
-                width={420}
-                height={420}
-                unoptimized
-                priority
-                className="w-72 sm:w-80 md:w-96 lg:w-[420px] h-auto object-contain"
-              />
+              <RotatingGlobe />
             </div>
           </div>
         </div>

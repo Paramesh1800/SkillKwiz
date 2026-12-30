@@ -5,7 +5,7 @@ import Link from "next/link";
 const reasons = [
   {
     title: "Skill Library",
-    icon: "/images/homepage/books.gif",
+    icon: "/images/homepage/books.png",
     alt: "Skill Library icon",
     description:
       "Access our extensive library of over 3,000 skill assessments covering technical, professional, and soft skills for comprehensive candidate evaluation.",
@@ -13,7 +13,7 @@ const reasons = [
   },
   {
     title: "Secure Testing",
-    icon: "/images/homepage/guard.gif",
+    icon: "/images/homepage/guard.png",
     alt: "Secure Testing icon",
     description:
       "Testing is performed in secure, content-aware centers. Candidates are authenticated through government ID and multi-layer biometric verification validated throughout the test.",
@@ -21,7 +21,7 @@ const reasons = [
   },
   {
     title: "Flexible Pricing",
-    icon: "/images/homepage/dollar.gif",
+    icon: "/images/homepage/dollar.png",
     alt: "Flexible Pricing icon",
     description:
       "Our pricing scales with your needs. Pay only for what you use with our credit-based model, or choose an Enterprise plan with unlimited testing and custom features.",
@@ -84,7 +84,7 @@ export default function WhyChooseSection() {
                     <img
                       src={card.icon}
                       alt={isDuplicate ? "" : card.alt}
-                      className="w-16 h-16 object-contain"
+                      className="w-14 h-14 object-contain animate-icon-bob"
                     />
                   </div>
                   <h3 className="text-[#00418d] text-xl font-bold mb-3">

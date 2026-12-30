@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { motion } from "framer-motion";
+import AnimatedNetworkBg from "@/components/animated-network-bg";
 import LoginForm from "@/components/login-form";
 import EmployeeRegistration from "@/components/employee-registeration";
 import ScheduleAssessment from "@/components/schedule-assessment";
@@ -107,21 +108,9 @@ function ServicesPortalContent({
         isStandalonePage ? "min-h-screen pt-28 pb-16" : "py-14"
       } bg-[#050e2d] relative overflow-x-hidden`}
     >
-      {/* Live Animated Background (with instant 80KB poster fallback) */}
+      {/* 0KB instant-start animated plexus canvas (no 10.8MB video buffering) */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[#050e2d]">
-        <video
-          className="absolute inset-0 w-full h-full object-cover opacity-90 transform-gpu"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/images/servicespage/services-bg.jpg"
-        >
-          <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <div className="absolute inset-0 bg-[#050e2d]/40" />
+        <AnimatedNetworkBg density={46} />
       </div>
 
       <div className="relative z-10">
