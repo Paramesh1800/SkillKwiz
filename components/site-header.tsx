@@ -27,6 +27,7 @@ export default function SiteHeader() {
           {/* SkillKwiz icon + Aardvark Cafe name + GardensC tagline merged directly on #335f92 */}
           <Link
             href="/"
+            prefetch={true}
             onClick={() => setIsMenuOpen(false)}
             className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 rounded-md"
             aria-label="SkillKwiz - How much do you know?"
@@ -67,6 +68,7 @@ export default function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={true}
                   className={`relative group py-3 px-3 lg:px-4 text-sm lg:text-base whitespace-nowrap transition-colors ${
                     isActive
                       ? "text-yellow-400 font-semibold"
@@ -111,6 +113,7 @@ export default function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={true}
                   onClick={() => setIsMenuOpen(false)}
                   className={`relative group py-3 text-base w-full text-center transition-colors ${
                     isActive

@@ -16,14 +16,16 @@ const heroHighlights = [
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
-      {/* Hero Section - Restored vivid interactive video background & globe */}
-      <section className="relative w-full text-white overflow-hidden">
+      {/* Hero Section - Instant dark navy fallback + poster eliminates white flash while video loads */}
+      <section className="relative w-full bg-[#001a4d] text-white overflow-hidden">
         <video
           className="absolute inset-0 w-full h-full object-cover"
           autoPlay
           muted
           loop
           playsInline
+          preload="auto"
+          poster="/images/homepage/why_choose_banner_2.png"
         >
           <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
           Your browser does not support the video tag.

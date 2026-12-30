@@ -83,6 +83,14 @@ export default function LetterCarousel() {
     setCurrentSlide(index);
   };
 
+  // Preload all 4 carousel images immediately so transitions are instant with zero lag
+  useEffect(() => {
+    slides.forEach((slide) => {
+      const img = new window.Image();
+      img.src = slide.image;
+    });
+  }, []);
+
   // Automatically advance slides every 4 seconds (within 5 seconds)
   useEffect(() => {
     const interval = setInterval(nextSlide, 4000);
@@ -136,7 +144,8 @@ export default function LetterCarousel() {
                     fill
                     sizes="(max-width: 768px) 100vw, 45vw"
                     className="object-contain p-3"
-                    priority={currentSlide === 0}
+                    priority
+                    loading="eager"
                   />
                 </div>
               </div>

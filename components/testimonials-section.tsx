@@ -144,6 +144,7 @@ export default function TestimonialsSection() {
                       alt={testimonial.name}
                       width={index === 1 ? 80 : 48}
                       height={index === 1 ? 80 : 48}
+                      loading="eager"
                       className="w-full h-full object-cover"
                     />
                   </div>

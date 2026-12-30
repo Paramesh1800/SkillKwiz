@@ -39,13 +39,15 @@ export default function AboutSection({
   return (
     <div className="bg-white">
       {/* Hero Section */}
-      <section className="relative w-full bg-[#00418d] text-white overflow-hidden">
+      <section className="relative w-full bg-[#001a4d] text-white overflow-hidden">
         <video
           className="absolute inset-0 w-full h-full object-cover z-0"
           autoPlay
           muted
           loop
           playsInline
+          preload="auto"
+          poster="/images/homepage/why_choose_banner_2.png"
         >
           <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
           Your browser does not support the video tag.

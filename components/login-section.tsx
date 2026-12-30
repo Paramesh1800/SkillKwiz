@@ -136,6 +136,7 @@ export default function LoginSection() {
               alt="Candidate completing a verified online skill assessment"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
+              loading="eager"
               className="object-cover object-center"
             />
           </div>
@@ -437,6 +438,7 @@ export default function LoginSection() {
                         alt="Google"
                         width={20}
                         height={20}
+                        loading="eager"
                       />
                     </button>
                     <button
@@ -455,6 +457,7 @@ export default function LoginSection() {
                         alt="Apple"
                         width={16}
                         height={20}
+                        loading="eager"
                       />
                     </button>
                   </div>
