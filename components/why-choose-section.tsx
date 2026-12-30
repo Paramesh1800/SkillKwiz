@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 const reasons = [
   {
@@ -10,8 +9,6 @@ const reasons = [
     alt: "Skill Library icon",
     description:
       "Access our extensive library of over 3,000 skill assessments covering technical, professional, and soft skills for comprehensive candidate evaluation.",
-    restRotate: -3,
-    restY: 8,
     accent: "hover:ring-2 hover:ring-[#48caed]",
   },
   {
@@ -20,8 +17,6 @@ const reasons = [
     alt: "Secure Testing icon",
     description:
       "Testing is performed in secure, content-aware centers. Candidates are authenticated through government ID and multi-layer biometric verification validated throughout the test.",
-    restRotate: 0,
-    restY: -6,
     accent: "hover:ring-2 hover:ring-[#f6c648]",
   },
   {
@@ -30,8 +25,6 @@ const reasons = [
     alt: "Flexible Pricing icon",
     description:
       "Our pricing scales with your needs. Pay only for what you use with our credit-based model, or choose an Enterprise plan with unlimited testing and custom features.",
-    restRotate: 3,
-    restY: 8,
     accent: "hover:ring-2 hover:ring-[#f73c5c]",
   },
 ];
@@ -60,14 +53,8 @@ export default function WhyChooseSection() {
         />
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ y: 12 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.4 }}
-          className="text-center mb-12"
-        >
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="px-6 text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold mb-3">
             Why Choose{" "}
             <span className="text-white">
@@ -80,61 +67,40 @@ export default function WhyChooseSection() {
             recruitment strategy and experience the difference SkillKwiz makes
             in your organization.
           </p>
-        </motion.div>
+        </div>
 
-        {/* 3 Cards - Zero overlap, full legible text, smooth fan/hover animation */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch mb-14">
-          {reasons.map((card, index) => (
-            <motion.div
-              key={card.title}
-              initial={{
-                y: 22,
-                rotate: index === 0 ? -6 : index === 2 ? 6 : 0,
-              }}
-              whileInView={{
-                y: card.restY,
-                rotate: card.restRotate,
-              }}
-              viewport={{ once: true, amount: 0.1 }}
-              whileHover={{
-                y: -12,
-                rotate: 0,
-                scale: 1.03,
-                zIndex: 30,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 220,
-                damping: 20,
-                delay: index * 0.08,
-              }}
-              className={`relative bg-white rounded-2xl p-6 sm:p-7 text-slate-800 shadow-2xl flex flex-col items-center text-center cursor-default ${card.accent}`}
-            >
-              <div className="w-20 h-20 bg-[#e6f1ff] rounded-full flex items-center justify-center overflow-hidden mb-5 shadow-inner shrink-0">
-                <img
-                  src={card.icon}
-                  alt={card.alt}
-                  className="w-16 h-16 object-contain"
-                />
-              </div>
-              <h3 className="text-[#00418d] text-xl font-bold mb-3">
-                {card.title}
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                {card.description}
-              </p>
-            </motion.div>
-          ))}
+        {/* Continuous Conveyor Scroll (hover anywhere on track to pause) */}
+        <div className="why-choose-marquee-wrap why-choose-edge-fade overflow-hidden py-4 mb-10">
+          <div className="why-choose-marquee gap-6 pr-6">
+            {[...reasons, ...reasons].map((card, index) => {
+              const isDuplicate = index >= reasons.length;
+              return (
+                <div
+                  key={`${card.title}-${index}`}
+                  aria-hidden={isDuplicate ? "true" : undefined}
+                  className={`w-[300px] sm:w-[340px] md:w-[360px] shrink-0 bg-white rounded-2xl p-6 sm:p-7 text-slate-800 shadow-2xl flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-2 ${card.accent}`}
+                >
+                  <div className="w-20 h-20 bg-[#e6f1ff] rounded-full flex items-center justify-center overflow-hidden mb-5 shadow-inner shrink-0">
+                    <img
+                      src={card.icon}
+                      alt={isDuplicate ? "" : card.alt}
+                      className="w-16 h-16 object-contain"
+                    />
+                  </div>
+                  <h3 className="text-[#00418d] text-xl font-bold mb-3">
+                    {card.title}
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    {card.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Bottom CTA */}
-        <motion.div
-          initial={{ y: 12 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.4 }}
-          className="text-center pt-4"
-        >
+        <div className="px-6 text-center pt-2">
           <h3 className="text-2xl sm:text-3xl font-bold mb-3">
             Join the Talent Revolution
           </h3>
@@ -148,7 +114,7 @@ export default function WhyChooseSection() {
           >
             Get Started
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
