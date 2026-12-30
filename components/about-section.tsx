@@ -5,21 +5,21 @@ import AboutVideoPlayer from "@/components/about-video-player";
 const pillars = [
   {
     title: "OUR VISION",
-    icon: "/images/aboutpage/eye.png",
+    icon: "/images/aboutpage/eye.gif",
     alt: "Our Vision",
     description:
       "We envision a future where skill assessments empower companies to grow confidently by hiring and developing talent based on data, not guesswork.",
   },
   {
     title: "OUR MISSION",
-    icon: "/images/aboutpage/mission.png",
+    icon: "/images/aboutpage/mission.gif",
     alt: "Our Mission",
     description:
       "To deliver secure, accurate, and accessible skill evaluations that help organizations identify verified capabilities and save valuable hiring time.",
   },
   {
     title: "OUR PURPOSE",
-    icon: "/images/aboutpage/purpose.png",
+    icon: "/images/aboutpage/purpose.gif",
     alt: "Our Purpose",
     description:
       "To create lasting value for candidates and employers alike by building a fair, transparent, and merit-driven talent ecosystem.",
@@ -50,11 +50,12 @@ export default function AboutSection({
         <div className="absolute inset-0 bg-[#00286b]/45 z-0" />
         <div className="absolute right-0 top-0 h-full w-1/2 opacity-25 pointer-events-none hidden md:flex items-center justify-end">
           <Image
-            src="/images/homepage/home_globe.png"
+            src="/images/homepage/home_globe.gif"
             alt=""
             width={420}
             height={420}
-            className="w-auto h-full object-contain animate-float transform-gpu"
+            unoptimized
+            className="w-auto h-full object-contain"
           />
         </div>
 
@@ -77,10 +78,10 @@ export default function AboutSection({
         </div>
       </section>
 
-      {/* Vision / Mission / Purpose Cards - Smooth GPU icon animations */}
+      {/* Vision / Mission / Purpose Cards - Real animated GIF icons */}
       <section className="w-full bg-white py-8">
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-5">
-          {pillars.map((item, idx) => (
+          {pillars.map((item) => (
             <div
               key={item.title}
               className="group bg-white hover:bg-[#00418d] hover:-translate-y-1.5 border border-slate-100 transition-all duration-300 p-6 rounded-xl shadow-md hover:shadow-xl flex flex-col items-center text-center"
@@ -91,13 +92,8 @@ export default function AboutSection({
                   alt={item.alt}
                   width={96}
                   height={96}
-                  className={`w-20 h-20 object-contain ${
-                    idx === 0
-                      ? "animate-icon-bob"
-                      : idx === 1
-                      ? "animate-icon-bob-delay-1"
-                      : "animate-icon-bob-delay-2"
-                  }`}
+                  unoptimized
+                  className="w-20 h-20 object-contain"
                 />
               </div>
               <h3 className="text-[#00418d] font-bold text-lg group-hover:text-white transition-colors duration-300 mb-2">
