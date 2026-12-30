@@ -52,12 +52,25 @@ function ServicesPortalContent({
     setIsLoggedIn(true);
     setUserType(type);
     setShowSignupChoices(false);
+    setEmployeeRegistrationSuccess(false);
+    setEmployerRegistrationSuccess(false);
 
+    // Existing users logging in go directly to their dashboard/assessment screen
     if (type === "employer") {
-      setEmployerScreen("registration");
+      setEmployerScreen("profile");
     } else {
-      setEmployeeScreen("registration");
+      setEmployeeScreen("assessment");
     }
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setUserType(null);
+    setShowSignupChoices(false);
+    setEmployeeRegistrationSuccess(false);
+    setEmployerRegistrationSuccess(false);
+    setEmployeeScreen("assessment");
+    setEmployerScreen("profile");
   };
 
   const handleSignUpStart = (type: "employer" | "employee") => {
@@ -175,16 +188,30 @@ function ServicesPortalContent({
             </motion.div>
           ) : (
             <>
-              {userType === "employee" && employeeScreen === "assessment" && (
+              {/* Top utility bar with Back / Sign Out */}
+              <div className="flex items-center justify-between mb-4">
+                {userType === "employee" &&
+                employeeScreen === "assessment" &&
+                !employeeRegistrationSuccess ? (
+                  <button
+                    type="button"
+                    onClick={() => setEmployeeScreen("registration")}
+                    className="text-white hover:text-[#f6c648] inline-flex items-center gap-1 text-sm font-medium transition-colors"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                    Registration Form
+                  </button>
+                ) : (
+                  <span />
+                )}
                 <button
                   type="button"
-                  onClick={() => setEmployeeScreen("registration")}
-                  className="text-white hover:text-[#f6c648] mb-4 inline-flex items-center gap-1 text-sm font-medium transition-colors"
+                  onClick={handleLogout}
+                  className="text-xs sm:text-sm text-blue-100 hover:text-white bg-white/10 hover:bg-white/20 px-4 py-1.5 rounded-full border border-white/20 transition-colors"
                 >
-                  <ChevronLeft className="w-5 h-5" />
-                  Back to Registration
+                  Log Out
                 </button>
-              )}
+              </div>
 
               {userType === "employee" ? (
                 <div className="bg-gradient-to-br from-[#2b3b68]/95 to-[#51628e]/95 rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/15">
