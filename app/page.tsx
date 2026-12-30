@@ -16,16 +16,16 @@ const heroHighlights = [
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
-      {/* Hero Section - Instant dark navy fallback + poster eliminates white flash while video loads */}
+      {/* Hero Section - Instant dark navy fallback + tiny 38KB poster, zero backdrop-blur over live video */}
       <section className="relative w-full bg-[#001a4d] text-white overflow-hidden">
         <video
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover transform-gpu"
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
-          poster="/images/homepage/why_choose_banner_2.png"
+          preload="metadata"
+          poster="/images/homepage/why_choose_banner_2.jpg"
         >
           <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
           Your browser does not support the video tag.
@@ -35,17 +35,17 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy Column */}
             <div className="lg:col-span-7 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/25 backdrop-blur-sm border border-white/20 text-[#f6c648] text-xs sm:text-sm font-medium mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00183d]/70 border border-white/25 text-[#f6c648] text-xs sm:text-sm font-medium mb-6">
                 <span className="w-2 h-2 rounded-full bg-[#f6c648]" />
                 SkillKwiz – Verified Skills, Simplified Hiring
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.12] mb-5 drop-shadow-md">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.12] mb-5">
                 Assessments in{" "}
                 <span className="text-[#48caed]">Secure Centers</span>
               </h1>
 
-              <p className="text-white/95 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 drop-shadow">
+              <p className="text-white/95 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
                 Evaluate real candidate capabilities in proctored, authenticated
                 environments. Get instant percentile-scored reports and eliminate
                 lengthy preliminary technical interviews.
@@ -54,14 +54,14 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
                 <Link
                   href="/services"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#f73e5d] hover:bg-[#e12d4d] text-white px-8 py-3.5 rounded-full font-semibold shadow-lg transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#f73e5d] hover:bg-[#e12d4d] text-white px-8 py-3.5 rounded-full font-semibold shadow-lg transition-colors"
                 >
                   Get Started
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/about"
-                  className="w-full sm:w-auto inline-flex items-center justify-center bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/35 text-white px-8 py-3.5 rounded-full font-semibold transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center bg-[#00183d]/60 hover:bg-[#00183d]/80 border border-white/35 text-white px-8 py-3.5 rounded-full font-semibold transition-colors"
                 >
                   Learn More
                 </Link>
@@ -74,7 +74,7 @@ export default function HomePage() {
                   return (
                     <div
                       key={item.label}
-                      className="flex items-center gap-2 text-sm text-white whitespace-nowrap drop-shadow-sm"
+                      className="flex items-center gap-2 text-sm text-white whitespace-nowrap"
                     >
                       <Icon className="w-4 h-4 text-[#f6c648] shrink-0" />
                       <span>{item.label}</span>

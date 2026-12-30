@@ -97,11 +97,11 @@ function ServicesPortalContent({
       {/* Background Image */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
-          src="/images/servicespage/services-bg.png"
+          src="/images/servicespage/services-bg.jpg"
           alt="Services background"
           fill
           priority={isStandalonePage}
-          className="object-cover opacity-85"
+          className="object-cover opacity-90"
         />
         <div className="absolute inset-0 bg-[#050e2d]/45" />
       </div>
@@ -121,7 +121,7 @@ function ServicesPortalContent({
           )}
 
           {!isLoggedIn ? (
-            <div className="bg-gradient-to-br from-[#2d3e6e]/95 to-[#5f6f99]/95 rounded-2xl p-8 backdrop-blur-md max-w-md mx-auto shadow-2xl border border-white/15">
+            <div className="bg-gradient-to-br from-[#2b3b68]/95 to-[#51628e]/95 rounded-2xl p-8 max-w-md mx-auto shadow-2xl border border-white/15">
               {showSignupChoices ? (
                 <div className="text-white text-center space-y-5">
                   <h2 className="text-3xl font-semibold">Create Account</h2>
@@ -176,7 +176,7 @@ function ServicesPortalContent({
               )}
 
               {userType === "employee" ? (
-                <div className="bg-gradient-to-br from-[#2d3e6e]/95 to-[#5f6f99]/95 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-2xl border border-white/15">
+                <div className="bg-gradient-to-br from-[#2b3b68]/95 to-[#51628e]/95 rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/15">
                   {employeeRegistrationSuccess ? (
                     <SuccessMessage
                       title="Registration Successful!"
@@ -195,7 +195,7 @@ function ServicesPortalContent({
               ) : (
                 <>
                   {employerRegistrationSuccess ? (
-                    <div className="bg-gradient-to-br from-[#2d3e6e]/95 to-[#5f6f99]/95 rounded-2xl p-8 backdrop-blur-md shadow-2xl border border-white/15">
+                    <div className="bg-gradient-to-br from-[#2b3b68]/95 to-[#51628e]/95 rounded-2xl p-8 shadow-2xl border border-white/15">
                       <SuccessMessage
                         title="Registration Successful!"
                         message="Your employer account has been created successfully. You can now access all employer features."
@@ -204,14 +204,14 @@ function ServicesPortalContent({
                       />
                     </div>
                   ) : employerScreen === "registration" ? (
-                    <div className="bg-gradient-to-br from-[#2d3e6e]/95 to-[#5f6f99]/95 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-2xl border border-white/15">
+                    <div className="bg-gradient-to-br from-[#2b3b68]/95 to-[#51628e]/95 rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/15">
                       <EmployerRegistration
                         onSubmit={handleEmployerRegistrationComplete}
                       />
                     </div>
                   ) : (
                     <>
-                      <div className="bg-white/20 backdrop-blur-md rounded-xl p-1 mb-5">
+                      <div className="bg-white/20 rounded-xl p-1 mb-5">
                         <div className="grid grid-cols-3 gap-1">
                           <button
                             type="button"
@@ -249,7 +249,7 @@ function ServicesPortalContent({
                         </div>
                       </div>
 
-                      <div className="bg-gradient-to-br from-[#2d3e6e]/95 to-[#5f6f99]/95 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-2xl border border-white/15">
+                      <div className="bg-gradient-to-br from-[#2b3b68]/95 to-[#51628e]/95 rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/15">
                         {employerScreen === "profile" && <EmployerProfile />}
                         {employerScreen === "assessment" && (
                           <EmployerAssessmentRequest />

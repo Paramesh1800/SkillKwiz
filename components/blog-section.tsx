@@ -42,7 +42,7 @@ const featuredPosts: BlogPost[] = [
 
 const secondaryPosts: BlogPost[] = [
   {
-    img: "/images/blogpage/4.png",
+    img: "/images/blogpage/4.jpg",
     title: "Top 10 Tech Skills That Can Land You a High-Paying Job",
     subtitle: "Why Tech Skills Are Essential in 2025",
     filename: "skillkwiz-top-10-tech-skills-2025.pdf",
@@ -50,7 +50,7 @@ const secondaryPosts: BlogPost[] = [
       "From cloud engineering and AI/ML fundamentals to cybersecurity and full-stack development, verified technical skills remain the strongest signal in competitive recruitment pipelines.",
   },
   {
-    img: "/images/blogpage/5.png",
+    img: "/images/blogpage/5.jpg",
     title: "How to Stay Motivated While Learning New Skills",
     subtitle: "Why Motivation Is Key to Skill Development",
     filename: "skillkwiz-motivation-skill-development.pdf",
@@ -93,7 +93,7 @@ const knowledgeArticles: BlogPost[] = [
       "Replacing unstructured initial screening with authenticated assessments lowers time-to-hire and improves candidate quality across engineering and business teams.",
   },
   {
-    img: "/images/blogpage/4.png",
+    img: "/images/blogpage/4.jpg",
     title: "The Power of Microlearning",
     subtitle: "Bite-Sized Mastery",
     filename: "skillkwiz-power-of-microlearning.pdf",

@@ -42,7 +42,7 @@ export default function WhyChooseSection() {
       {/* Continuous Background Banner */}
       <div className="absolute inset-0">
         <img
-          src="/images/homepage/why_choose_banner_2.png"
+          src="/images/homepage/why_choose_banner_2.jpg"
           alt=""
           className="w-full h-full object-cover opacity-90"
           aria-hidden="true"
