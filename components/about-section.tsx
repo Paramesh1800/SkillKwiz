@@ -38,16 +38,21 @@ export default function AboutSection({
 
   return (
     <div className="bg-white">
-      {/* Hero Section - Smooth GPU animated network backdrop & floating globe (zero video lag) */}
+      {/* Hero Section - Live animated network video background + rotating globe */}
       <section className="relative w-full bg-[#001a4d] text-white overflow-hidden">
-        <Image
-          src="/images/homepage/why_choose_banner_2.jpg"
-          alt=""
-          fill
-          priority
-          className="object-cover opacity-90 z-0 animate-hero-pan transform-gpu"
-        />
-        <div className="absolute inset-0 bg-[#00286b]/45 z-0" />
+        <video
+          className="absolute inset-0 w-full h-full object-cover z-0 transform-gpu"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/images/homepage/why_choose_banner_2.jpg"
+        >
+          <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div className="absolute inset-0 bg-[#00286b]/35 z-0" />
         <div className="absolute right-0 top-0 h-full w-1/2 opacity-25 pointer-events-none hidden md:flex items-center justify-end">
           <Image
             src="/images/homepage/home_globe.gif"
