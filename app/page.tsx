@@ -84,16 +84,15 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Visual Column - Original floating animated globe directly on video */}
+            {/* Right Visual Column - Lightweight crisp globe PNG with smooth GPU float */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <Image
-                src="/images/homepage/home_globe.gif"
+                src="/images/homepage/home_globe.png"
                 alt="SkillKwiz global assessment network"
-                width={440}
-                height={440}
-                unoptimized
+                width={420}
+                height={420}
                 priority
-                className="w-72 sm:w-80 md:w-96 lg:w-[420px] h-auto object-contain"
+                className="w-72 sm:w-80 md:w-96 lg:w-[420px] h-auto object-contain animate-float transform-gpu"
               />
             </div>
           </div>

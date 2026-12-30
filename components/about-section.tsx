@@ -5,21 +5,21 @@ import AboutVideoPlayer from "@/components/about-video-player";
 const pillars = [
   {
     title: "OUR VISION",
-    icon: "/images/aboutpage/eye.gif",
+    icon: "/images/aboutpage/eye.png",
     alt: "Our Vision",
     description:
       "We envision a future where skill assessments empower companies to grow confidently by hiring and developing talent based on data, not guesswork.",
   },
   {
     title: "OUR MISSION",
-    icon: "/images/aboutpage/mission.gif",
+    icon: "/images/aboutpage/mission.png",
     alt: "Our Mission",
     description:
       "To deliver secure, accurate, and accessible skill evaluations that help organizations identify verified capabilities and save valuable hiring time.",
   },
   {
     title: "OUR PURPOSE",
-    icon: "/images/aboutpage/purpose.gif",
+    icon: "/images/aboutpage/purpose.png",
     alt: "Our Purpose",
     description:
       "To create lasting value for candidates and employers alike by building a fair, transparent, and merit-driven talent ecosystem.",
@@ -38,28 +38,22 @@ export default function AboutSection({
 
   return (
     <div className="bg-white">
-      {/* Hero Section */}
+      {/* Hero Section - Lightweight crisp network background (no competing 1080p video decoding) */}
       <section className="relative w-full bg-[#001a4d] text-white overflow-hidden">
-        <video
-          className="absolute inset-0 w-full h-full object-cover z-0 transform-gpu"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/images/homepage/why_choose_banner_2.jpg"
-        >
-          <source src="/images/homepage/banner_video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <div className="absolute inset-0 bg-[#00286b]/55 z-0" />
+        <Image
+          src="/images/homepage/why_choose_banner_2.jpg"
+          alt=""
+          fill
+          priority
+          className="object-cover opacity-90 z-0"
+        />
+        <div className="absolute inset-0 bg-[#00286b]/45 z-0" />
         <div className="absolute right-0 top-0 h-full w-1/2 opacity-20 pointer-events-none hidden md:flex items-center justify-end">
           <Image
-            src="/images/homepage/home_globe.gif"
+            src="/images/homepage/home_globe.png"
             alt=""
-            width={480}
-            height={480}
-            unoptimized
+            width={420}
+            height={420}
             className="w-auto h-full object-contain"
           />
         </div>

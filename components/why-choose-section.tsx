@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 const reasons = [
   {
     title: "Skill Library",
-    icon: "/images/homepage/books.gif",
+    icon: "/images/homepage/books.png",
     alt: "Skill Library icon",
     description:
       "Access our extensive library of over 3,000 skill assessments covering technical, professional, and soft skills for comprehensive candidate evaluation.",
@@ -16,7 +16,7 @@ const reasons = [
   },
   {
     title: "Secure Testing",
-    icon: "/images/homepage/guard.gif",
+    icon: "/images/homepage/guard.png",
     alt: "Secure Testing icon",
     description:
       "Testing is performed in secure, content-aware centers. Candidates are authenticated through government ID and multi-layer biometric verification validated throughout the test.",
@@ -26,7 +26,7 @@ const reasons = [
   },
   {
     title: "Flexible Pricing",
-    icon: "/images/homepage/dollar.gif",
+    icon: "/images/homepage/dollar.png",
     alt: "Flexible Pricing icon",
     description:
       "Our pricing scales with your needs. Pay only for what you use with our credit-based model, or choose an Enterprise plan with unlimited testing and custom features.",
@@ -50,10 +50,10 @@ export default function WhyChooseSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#001a4d]/55 via-[#00286b]/45 to-[#001a4d]/75" />
       </div>
 
-      {/* Subtle Animated Globe Behind Bottom CTA */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl opacity-35 pointer-events-none">
+      {/* Subtle Globe Watermark Behind Bottom CTA */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md opacity-25 pointer-events-none">
         <img
-          src="/images/homepage/home_globe.gif"
+          src="/images/homepage/home_globe.png"
           alt=""
           className="w-full h-auto"
           aria-hidden="true"
