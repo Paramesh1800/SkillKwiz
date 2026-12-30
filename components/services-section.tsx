@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
+import { motion } from "framer-motion";
 import LoginForm from "@/components/login-form";
 import EmployeeRegistration from "@/components/employee-registeration";
 import ScheduleAssessment from "@/components/schedule-assessment";
@@ -121,7 +122,13 @@ function ServicesPortalContent({
           )}
 
           {!isLoggedIn ? (
-            <div className="bg-gradient-to-br from-[#2b3b68]/95 to-[#51628e]/95 rounded-2xl p-8 max-w-md mx-auto shadow-2xl border border-white/15">
+            <motion.div
+              key={showSignupChoices ? "signup-choice" : "login-card"}
+              initial={{ y: 12, scale: 0.98 }}
+              animate={{ y: 0, scale: 1 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="bg-gradient-to-br from-[#2b3b68]/95 to-[#51628e]/95 rounded-2xl p-8 max-w-md mx-auto shadow-2xl border border-white/15"
+            >
               {showSignupChoices ? (
                 <div className="text-white text-center space-y-5">
                   <h2 className="text-3xl font-semibold">Create Account</h2>
@@ -161,7 +168,7 @@ function ServicesPortalContent({
                   onSignUp={handleSignUpStart}
                 />
               )}
-            </div>
+            </motion.div>
           ) : (
             <>
               {userType === "employee" && employeeScreen === "assessment" && (
@@ -249,7 +256,13 @@ function ServicesPortalContent({
                         </div>
                       </div>
 
-                      <div className="bg-gradient-to-br from-[#2b3b68]/95 to-[#51628e]/95 rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/15">
+                      <motion.div
+                        key={employerScreen}
+                        initial={{ y: 10 }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="bg-gradient-to-br from-[#2b3b68]/95 to-[#51628e]/95 rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/15"
+                      >
                         {employerScreen === "profile" && <EmployerProfile />}
                         {employerScreen === "assessment" && (
                           <EmployerAssessmentRequest />
@@ -257,7 +270,7 @@ function ServicesPortalContent({
                         {employerScreen === "candidates" && (
                           <EmployerCandidateList />
                         )}
-                      </div>
+                      </motion.div>
                     </>
                   )}
                 </>

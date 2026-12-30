@@ -114,7 +114,13 @@ export default function WhyChooseSection() {
                 <img
                   src={card.icon}
                   alt={card.alt}
-                  className="w-16 h-16 object-contain"
+                  className={`w-14 h-14 object-contain ${
+                    index === 0
+                      ? "animate-icon-bob"
+                      : index === 1
+                      ? "animate-icon-bob-delay-1"
+                      : "animate-icon-bob-delay-2"
+                  }`}
                 />
               </div>
               <h3 className="text-[#00418d] text-xl font-bold mb-3">

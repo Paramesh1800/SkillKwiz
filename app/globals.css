@@ -20,6 +20,53 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+@keyframes hero-pan {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes icon-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-hero-pan {
+  animation: hero-pan 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-icon-bob {
+  animation: icon-bob 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-icon-bob-delay-1 {
+  animation: icon-bob 3.2s ease-in-out infinite 0.5s;
+  will-change: transform;
+}
+
+.animate-icon-bob-delay-2 {
+  animation: icon-bob 3.2s ease-in-out infinite 1s;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-pan,
+  .animate-icon-bob,
+  .animate-icon-bob-delay-1,
+  .animate-icon-bob-delay-2 {
+    animation: none;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

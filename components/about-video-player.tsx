@@ -27,7 +27,7 @@ export default function AboutVideoPlayer() {
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
       >
-        <source src="/images/aboutpage/about_video.mp4#t=15" type="video/mp4" />
+        <source src="/images/aboutpage/about_video.mp4#t=22" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
 
